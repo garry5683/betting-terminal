@@ -1,0 +1,49 @@
+<div class="race-board">
+  <div class="meeting-header">
+    <h2 class="meeting-name">{{ meeting().meetingName }}</h2>
+    <div class="meeting-meta">
+      <span class="venue">{{ meeting().venueName }}</span>
+      <span class="date">{{ meeting().meetingDate }}</span>
+    </div>
+  </div>
+
+  <!-- Race cards grid.
+       CSS state classes are mutually exclusive in practice:
+         highlighted  = part of the active bet's target legs
+         dimmed       = market not supported OR PICK_4 pre-selection (pointer-events blocked)
+         selectable   = market chosen and race supports it (shows pointer cursor + hover effect) -->
+  <div class="races-grid">
+    @for (race of meeting().races; track race.raceNo) {
+      <div
+        class="race-card"
+        [class.highlighted]="isHighlighted(race)"
+        [class.dimmed]="isRaceDimmed(race)"
+        [class.selectable]="selectedMarket() !== null && isRaceEnabled(race)"
+        (click)="onRaceClick(race)"
+      >
+        <div class="race-title">{{ race.raceName }}</div>
+        <table class="runners-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Runner</th>
+              <th>Odds</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (runner of race.runners; track runner.runnerNo) {
+              <tr
+                class="runner-row"
+                (click)="onRunnerClick($event, race.raceNo, runner.runnerNo)"
+              >
+                <td class="runner-no">{{ runner.runnerNo }}</td>
+                <td class="runner-name">{{ runner.runnerName }}</td>
+                <td class="odds">{{ runner.odds.toFixed(2) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,75 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #0b1d30;
+}
+
+body {
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071526;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e4d7a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563ab;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+/*
+ * Print layout — triggered when the cashier clicks "Print Receipt" on a ticket detail modal.
+ * Hides the entire terminal UI and strips the modal overlay so only the ticket content
+ * reaches the printer. UI-only controls (Print / Close buttons) are suppressed to keep
+ * the receipt clean.
+ */
+@media print {
+  /* Hide the full terminal shell and status bar — not relevant on paper */
+  .terminal-shell,
+  app-status-bar {
+    display: none !important;
+  }
+
+  /* Remove the semi-transparent overlay backdrop so the receipt prints on a white background */
+  .modal-backdrop {
+    position: static;
+    background: none;
+    display: block;
+  }
+
+  /* Allow the modal panel to fill the full page width and remove the screen-only drop shadow */
+  .modal-panel {
+    box-shadow: none;
+    border: 1px solid #000;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Suppress screen-only action buttons so the printed receipt shows only the ticket data */
+  .modal-footer .btn-print,
+  .modal-header .close-btn {
+    display: none;
+  }
+}
